@@ -1,0 +1,24 @@
+name: Dev tools
+
+description: Install the command-line tools of a tools project and put them on PATH. Run pnpm/setup first.
+
+inputs:
+  project:
+    description: The tools project to install, `.config/tools` or `.config/ci-tools`
+    default: .config/tools
+    required: false
+
+runs:
+  using: composite
+
+  steps:
+    - name: Install the tools
+      shell: bash
+      env:
+        PROJECT: ${{ inputs.project }}
+      # The PATH entry is a directory of the checkout, so it adds nothing a job
+      # that runs the checked-out code cannot already do. Do not call this
+      # action from a pull_request_target or workflow_run job.
+      run: | # zizmor: ignore[github-env]
+        pnpm --dir "$PROJECT" install --frozen-lockfile
+        echo "$GITHUB_WORKSPACE/$PROJECT/node_modules/.bin" >> "$GITHUB_PATH"

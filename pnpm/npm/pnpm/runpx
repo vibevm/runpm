@@ -1,0 +1,8 @@
+# Shebang-less placeholder script for runpx; install.js replaces this file with
+# the native runpm binary during installation.
+self=$0
+case $self in
+  */*) ;;
+  *) self=./$self ;;
+esac
+exec "${self%/*}/runpm" dlx "$@"

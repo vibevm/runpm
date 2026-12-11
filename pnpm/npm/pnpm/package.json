@@ -1,0 +1,67 @@
+{
+	"name": "@vibevm/runpm",
+	"publishConfig": {
+		"executableFiles": [
+			"./dist/node-gyp-bin/node-gyp",
+			"./dist/node-gyp-bin/node-gyp.cmd",
+			"./dist/node_modules/node-gyp/bin/node-gyp.js",
+			"./dist/node_modules/node-gyp/gyp/gyp_main.py",
+			"./dist/node_modules/node-gyp/gyp/gyp"
+		],
+		"access": "public"
+	},
+	"version": "12.29.0",
+	"description": "Ideology-safe, improved fork of pnpm",
+	"keywords": [
+		"pnpm",
+		"package manager",
+		"rust"
+	],
+	"license": "MIT",
+	"homepage": "https://github.com/vibevm/runpm",
+	"bugs": "https://github.com/vibevm/runpm/issues",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/vibevm/runpm",
+		"directory": "pnpm/npm/pnpm"
+	},
+	"bin": {
+		"runpm": "runpm",
+		"runpx": "runpx",
+		"pnpm": "pnpm",
+		"pn": "pn",
+		"pnpx": "pnpx",
+		"pnx": "pnx"
+	},
+	"type": "module",
+	"scripts": {
+		"preinstall": "node install.js",
+		"postinstall": "node install.js",
+		"bundle-node-gyp": "node scripts/bundle-node-gyp.mjs"
+	},
+	"engines": {
+		"node": ">=18"
+	},
+	"files": [
+		"runpm",
+		"runpx",
+		"runpm.cmd",
+		"runpx.cmd",
+		"pnpm",
+		"pn",
+		"pnpx",
+		"pnx",
+		"pnpm.cmd",
+		"pn.cmd",
+		"pnpx.cmd",
+		"pnx.cmd",
+		"bin/",
+		"install.js",
+		"native-binary.mjs",
+		"THIRD-PARTY-NOTICES.md",
+		"LICENSE"
+	],
+	"optionalDependencies": {
+		"@vibevm/runpm.linux-x64": "12.29.0"
+	}
+}

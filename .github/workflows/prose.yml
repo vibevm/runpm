@@ -1,0 +1,50 @@
+name: Prose
+
+on:
+  pull_request:
+    paths:
+      - '**.md'
+      - '**.rs'
+      - '**.ts'
+      - '.vale.ini'
+      - '.config/vale/**'
+      - '.github/scripts/lint-prose.mjs'
+      - '.github/scripts/lint-prose.test.mjs'
+      - '.github/workflows/prose.yml'
+      - '.github/actions/dev-tools/**'
+      - '.config/tools/**'
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prose-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  vale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install pnpm
+        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+        with:
+          install: false
+      - name: Install Vale
+        uses: $/.github/actions/dev-tools
+      - name: Test the prose lint script
+        run: node --test .github/scripts/lint-prose.test.mjs
+      - name: Fetch the base commit
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git fetch --no-tags --depth=1 origin "$BASE_SHA"
+      - name: Lint prose
+        env:
+          # Changesets are linted only when the pull request adds them.
+          PROSE_BASE: ${{ github.event.pull_request.base.sha || 'HEAD' }}
+        run: node .github/scripts/lint-prose.mjs --output=line
